@@ -118,5 +118,5 @@ export async function collect(login: string, year: number, timezone: string, tok
   const createdRepositories = repos.filter(r => r.created_at.startsWith(`${year}-`)).length
   const participatedRepositories = repos.filter(r => r.commits).length
   const totals = { commits, pullRequests, mergedPullRequests, issues, releases, createdRepositories, participatedRepositories }
-  return { user, year, timezone, totals, months, hours, longestStreak, mostActiveDate, languages, repos: repos.sort((a,b) => b.commits - a.commits), warnings }
+  return { user, year, timezone, totals, months, hours, daily: Object.fromEntries(days), longestStreak, mostActiveDate, languages, repos: repos.sort((a,b) => b.commits - a.commits), warnings }
 }
