@@ -9,7 +9,6 @@ function Heatmap({ report }: { report: Report }) {
   const days = calendar(report)
   const peak = Math.max(1,...days)
   return <div className="card heat">
-    <div className="between"><b>年度贡献热力图</b><span className="legend">少{[0,1,2,3,4].map(i => <i key={i} data-level={i}/>)}多</span></div>
     <div className="cells">{days.map((n,i) => <i key={i} data-level={Math.ceil(n*4/peak)} title={`${n} 次提交`}/>)}</div>
   </div>
 }
@@ -18,12 +17,8 @@ function Heading({lines}: {lines: string[]}) {
   return <h2>{lines.map(line => <span key={line}>{line}</span>)}</h2>
 }
 
-function Chart({months, cycle}: {months: number[]; cycle: Story['cycle']}) {
-  const {start,end,peak,bracket} = cycle
-  const center = Math.min(83,Math.max(17,(start+end-1)*100/24))
+function Chart({months, peak}: {months: number[]; peak: number}) {
   return <div className="chart">
-    {bracket && <><div className="range-label" style={{marginLeft:`${center}%`}}>{bracket}</div>
-      <div className="range-grid"><div className="bracket" style={{gridColumn:`${start} / ${end+1}`}}/></div></>}
     <div className="bars">{months.map((n,i) => {
       const high = peak > 0 && n === peak
       return <div key={i} className={`column ${high ? 'peak' : ''}`} title={`${i+1}月 ${n} 次提交`}>
@@ -89,7 +84,7 @@ export function Poster({report:r,story:s,today}: {report:Report; story:Story; to
       <h3>02 · 编码节律</h3>
       {s.clock && <div className="clock"><strong>{s.clock}</strong><p>{s.timeHeading.map(line => <span key={line}>{line}</span>)}</p></div>}
       {s.day && <div className="card day"><span>最忙碌的一天</span><strong><time>{s.day}</time>，是你这一年最忙碌的一天</strong><p>那天一定有很想早点写完的东西吧。</p></div>}
-      <Chart months={r.months} cycle={s.cycle}/>
+      <Chart months={r.months} peak={s.cycle.peak}/>
       {s.cycle.note && <div className="bento"><div className="card"><span>{streak ? '最长连续提交' : '全年活跃月份'}</span><div><b>{streak ? longestStreak : s.cycle.active}</b>{streak ? ' 天' : ' 个月'}</div></div><p className="card">{s.cycle.note}</p></div>}
     </section>
     {!!s.repos.length && <section className="poster-section projects">

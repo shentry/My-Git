@@ -72,13 +72,18 @@ test('calendar retains all days of a leap year',()=>{
   assert.equal(cells.at(-1),3)
   assert.equal(cells.reduce((a,b)=>a+b),366)
 })
-test('brackets and seasons',()=>{
-  assert.equal(rhythm([0,0,0,0,50,45,1]).bracket,'5—6月 · 高频推进')
-  assert.equal(rhythm([0,0,0,0,0,0,5,5,5,5,5,0]).bracket,'7—11月 · 持续活跃')
+test('rhythm summary and seasons',()=>{
+  const early = rhythm([0,0,0,0,50,45,1])
+  assert.equal(early.month,'5月')
+  assert.match(early.note,/好天气/)
+  assert.ok(!('bracket' in early))
+  const sustained = rhythm([0,0,0,0,0,0,5,5,5,5,5,0])
+  assert.equal(sustained.active,5)
+  assert.ok(!('bracket' in sustained))
   for(const [i,word] of [[1,'窗外天冷'],[4,'好天气'],[7,'盛夏'],[9,'秋高气爽']]) {
     const months=Array(12).fill(0)
     months[i]=10
     assert.ok(rhythm(months).note.includes(word))
   }
-  assert.equal(rhythm(Array(12).fill(0)).bracket,'')
+  assert.ok(!('bracket' in rhythm(Array(12).fill(0))))
 })

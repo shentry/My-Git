@@ -24,7 +24,7 @@
 .truncate {min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .repo-inline {display:inline-block; max-width:80%; vertical-align:bottom}
 .cover {text-align:center}
-.cover>.between,.legend,.rank .between,.poster footer,.stats span,.day>span,.bento span,.archive span {font-size:12px; font-weight:500; color:var(--sub)}
+.cover>.between,.rank .between,.poster footer,.stats span,.day>span,.bento span,.archive span {font-size:12px; font-weight:500; color:var(--sub)}
 .stamp {border:1px solid currentColor; padding-block:4px; font:600 12px/1.5 var(--mono)}
 .avatar {position:relative; display:grid; place-items:center; width:76px; height:76px; border-radius:50%; margin:28px auto 18px; outline:2px solid var(--accent); outline-offset:3px; background:var(--ink); color:var(--paper); font:800 36px var(--mono)}
 .avatar img {position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover}
@@ -32,9 +32,9 @@
 .poster-title span:first-child {font:800 50px/1.05 var(--mono); letter-spacing:-.03em; margin-bottom:8px}
 .author {display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; margin:14px 0 20px; color:var(--sub)}
 .author b {font:700 16px var(--mono); color:var(--ink)}
-.legend {display:flex; align-items:center; gap:3px}
-.cells {display:grid; grid-template:repeat(7,5px)/repeat(52,5px); grid-auto-flow:column; gap:2px; margin-top:12px; justify-content:center}
-.heat i {width:5px; height:5px; border-radius:1.5px; background:var(--line)}
+.heat {padding:11px 13px; box-shadow:none}
+.cells {display:grid; grid-template:repeat(7,minmax(0,1fr))/repeat(52,minmax(0,1fr)); grid-auto-flow:column; gap:2px; width:100%; aspect-ratio:52/7; margin:0}
+.heat i {min-width:0; min-height:0; border-radius:1.5px; background:var(--line)}
 .heat i[data-level='1'] {background:var(--l1)}
 .heat i[data-level='2'] {background:var(--l2)}
 .heat i[data-level='3'] {background:var(--l3)}
@@ -53,10 +53,8 @@
 .day {display:grid; gap:6px; margin-top:16px; border-left:3px solid var(--accent)}
 .day strong {font:700 17px/1.5 var(--title)}
 .day time {font-family:var(--mono); color:var(--text-accent)}
-.chart {margin:20px 0; font:500 11px/1.4 var(--mono); color:var(--sub)}
-.range-label {width:max-content; transform:translateX(-50%); color:var(--text-accent); font-weight:700; margin-bottom:6px; white-space:nowrap}
-.bars,.range-grid {display:grid; grid-template-columns:repeat(12,minmax(0,1fr))}
-.bracket {height:7px; border:1px solid var(--accent); border-bottom:0; margin-bottom:8px}
+.chart {margin:12px 0; font:500 11px/1.4 var(--mono); color:var(--sub)}
+.bars {display:grid; grid-template-columns:repeat(12,minmax(0,1fr))}
 .column,.bar-label {display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px}
 .bar-label {min-height:40px; gap:4px}
 .bar-label b {color:var(--text-accent); background:var(--card); border-radius:var(--radius); line-height:18px}
@@ -97,6 +95,7 @@
 .theme-paper .poster-section+.poster-section::before {content:''; position:absolute; inset:-9px 0 auto; height:18px; background:radial-gradient(circle at left,#dedbd5 8px,transparent 9px),radial-gradient(circle at right,#dedbd5 8px,transparent 9px)}
 .theme-paper .stamp {transform:rotate(-1deg)}
 .theme-paper .card {box-shadow:0 4px 12px #5043310a}
+.theme-paper .heat {box-shadow:none}
 .theme-paper .feature {background:#18181B; color:#FAF7F2; --sub:#A8A29E; --line:#403d3a; border-color:#18181B}
 .theme-paper .mix {background:var(--card); border:1px solid var(--line); padding:16px 18px; border-radius:var(--radius)}
 
@@ -108,6 +107,7 @@
 }
 .theme-vinyl .poster-section+.poster-section {border-top:1px solid #232833}
 .theme-vinyl .card {box-shadow:inset 0 1px #ffffff0f}
+.theme-vinyl .heat {box-shadow:none}
 .theme-vinyl .cover {text-align:left}
 .theme-vinyl .author {justify-content:flex-start}
 .theme-vinyl .avatar {margin:52px auto 42px 32px; box-shadow:0 0 0 8px #161A20,0 0 0 10px #2A303B,0 0 0 14px #161A20,0 0 0 15px #2A303B,0 0 0 20px #161A20,0 0 0 21px #2A303B,0 0 0 27px #161A20,0 0 0 28px #2A303B}

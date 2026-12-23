@@ -33,9 +33,7 @@ export function rhythm(months: number[]) {
   const note = !total ? '' : concentrated ? `${range}期间你的提交最勤，${season(pivot+1)}`
     : active >= 8 ? `全年有 ${active} 个月都在稳稳推进，这份细水长流的节奏格外难得。`
     : `全年有 ${active} 个月留下了提交记录，每次打开编辑器都带来了新进展。`
-  const span = `${start === end ? start : `${start}—${end}`}月`
-  return { peak, active, start, end, month: peak ? `${pivot+1}月` : '', note,
-    bracket: !peak ? '' : end-start >= 3 ? `${span} · 持续活跃` : concentrated ? `${span} · 高频推进` : span }
+  return { peak, active, month: peak ? `${pivot+1}月` : '', note }
 }
 
 function formatDay(date: string, year: number) {
